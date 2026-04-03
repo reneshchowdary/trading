@@ -1,0 +1,52 @@
+{
+  "backtest_info": {
+    "strategy": "DEMACrossoverStrategy",
+    "security": "NIFTY 50",
+    "period": {
+      "start": "2025-10-03T00:00:00",
+      "end": "2026-03-30T00:00:00"
+    },
+    "total_candles": 3002,
+    "completed_at": "2026-04-01T16:04:15.669729",
+    "timeframe": "15 minutes",
+    "data_source": "unknown",
+    "is_synthetic": false
+  },
+  "signals": {
+    "total": 3002,
+    "by_action": {
+      "NO_ACTION": 2979,
+      "SELL": 12,
+      "BUY": 11
+    }
+  },
+  "spreads": {
+    "constructed": 1,
+    "traded": 1
+  },
+  "performance": {
+    "total_trades": 1,
+    "winning_trades": 0,
+    "losing_trades": 0,
+    "win_rate": 0.0,
+    "total_pnl": 0,
+    "avg_pnl": 0.0,
+    "max_profit": 0.0,
+    "max_loss": 0.0
+  },
+  "trades": [
+    {
+      "entry_time": "2025-10-13T03:45:00",
+      "entry_credit": 0.0,
+      "entry_spot": 25196.45,
+      "exit_time": "2026-03-27T09:45:00",
+      "exit_debit": 0.0,
+      "exit_spot": 22839.5,
+      "exit_reason": "Backtest end",
+      "pnl": 0.0,
+      "pnl_percent": 0.0,
+      "spread_type": "BEAR_CALL_SPREAD",
+      "direction": "BEARISH"
+    }
+  ]
+}

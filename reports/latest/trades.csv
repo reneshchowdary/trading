@@ -1,0 +1,4 @@
+trade_number,entry_time,exit_time,entry_credit,exit_debit,entry_spot,exit_spot,pnl,pnl_percent,exit_reason,spread_type,direction,short_strike,long_strike,expiry,days_held
+1,2023-04-04,2023-04-05,7951.58705400049,105.0,21528.69,20665.92,7846.58705400049,98.67950889191141,Profit target reached,BULL_PUT_SPREAD,BULLISH,21500,21400,2026-04-02 15:30:00,1
+2,2023-10-31,2023-11-01,0.0,105.0,21000.02,20849.35,-105.0,0.0,Stop loss hit,BULL_PUT_SPREAD,BULLISH,20950,20850,2026-04-02 15:30:00,1
+3,2023-12-26,2023-12-27,2669.3129760000324,0.0,20787.66,21222.99,2669.3129760000324,100.0,Profit target reached,BULL_PUT_SPREAD,BULLISH,20750,20650,2026-04-02 15:30:00,1

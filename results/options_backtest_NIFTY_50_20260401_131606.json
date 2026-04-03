@@ -1,0 +1,33 @@
+{
+  "backtest_info": {
+    "strategy": "DEMACrossoverStrategy",
+    "security": "NIFTY 50",
+    "period": {
+      "start": "2024-01-01T00:00:00",
+      "end": "2024-03-31T00:00:00"
+    },
+    "total_candles": 50,
+    "completed_at": "2026-04-01T13:16:06.401934"
+  },
+  "signals": {
+    "total": 50,
+    "by_action": {
+      "NO_ACTION": 50
+    }
+  },
+  "spreads": {
+    "constructed": 0,
+    "traded": 0
+  },
+  "performance": {
+    "total_trades": 0,
+    "winning_trades": 0,
+    "losing_trades": 0,
+    "win_rate": 0.0,
+    "total_pnl": 0.0,
+    "avg_pnl": 0.0,
+    "max_profit": 0.0,
+    "max_loss": 0.0
+  },
+  "trades": []
+}

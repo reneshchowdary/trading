@@ -1,0 +1,15 @@
+# Broker Connectivity Service Dependencies
+
+# Dhan API client (using latest available stable version)
+dhanhq>=2.1.0
+
+# Environment variable management
+python-dotenv>=0.19.0
+
+# Python standard library (no additional packages needed for core functionality)
+# The service uses only standard library modules for:
+# - logging
+# - threading
+# - signal handling
+# - time management
+# - configuration management

@@ -1,0 +1,28 @@
+{
+  "instruments": [
+    {
+      "exchange_segment": "NSE_EQ",
+      "security_id": "1333",
+      "symbol": "HDFCBANK",
+      "description": "HDFC Bank Limited"
+    },
+    {
+      "exchange_segment": "NSE_EQ",
+      "security_id": "11536",
+      "symbol": "TCS",
+      "description": "Tata Consultancy Services"
+    },
+    {
+      "exchange_segment": "NSE_EQ",
+      "security_id": "13",
+      "symbol": "RELIANCE",
+      "description": "Reliance Industries Limited"
+    }
+  ],
+  "notes": [
+    "This is a small test set of instruments for validation",
+    "Exchange segments: NSE_EQ (NSE Equity), NSE_FNO (NSE F&O), BSE_EQ (BSE Equity)",
+    "Security IDs are Dhan-specific identifiers",
+    "Add more instruments as needed for production"
+  ]
+}

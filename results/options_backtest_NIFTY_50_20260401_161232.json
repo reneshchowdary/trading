@@ -1,0 +1,247 @@
+{
+  "backtest_info": {
+    "strategy": "DEMACrossoverStrategy",
+    "security": "NIFTY 50",
+    "period": {
+      "start": "2025-10-03T00:00:00",
+      "end": "2026-03-30T00:00:00"
+    },
+    "total_candles": 3002,
+    "completed_at": "2026-04-01T16:12:32.707301",
+    "timeframe": "15 minutes",
+    "data_source": "unknown",
+    "is_synthetic": false
+  },
+  "signals": {
+    "total": 3002,
+    "by_action": {
+      "NO_ACTION": 2979,
+      "SELL": 12,
+      "BUY": 11
+    }
+  },
+  "spreads": {
+    "constructed": 16,
+    "traded": 16
+  },
+  "performance": {
+    "total_trades": 16,
+    "winning_trades": 10,
+    "losing_trades": 4,
+    "win_rate": 62.5,
+    "total_pnl": 29.547183711127772,
+    "avg_pnl": 1.8466989819454858,
+    "max_profit": 17.924230963528935,
+    "max_loss": -38.65323741162665
+  },
+  "trades": [
+    {
+      "entry_time": "2025-10-13T03:45:00",
+      "entry_credit": 21.41835005732423,
+      "entry_spot": 25196.45,
+      "exit_time": "2025-10-15T03:45:00",
+      "exit_debit": 14.492997992121722,
+      "exit_spot": 25252.65,
+      "exit_reason": "Expiry approaching",
+      "pnl": 6.925352065202507,
+      "pnl_percent": 32.333732741632495,
+      "spread_type": "BEAR_CALL_SPREAD",
+      "direction": "BEARISH"
+    },
+    {
+      "entry_time": "2025-11-18T04:15:00",
+      "entry_credit": 17.48800959091835,
+      "entry_spot": 25896.2,
+      "exit_time": "2025-11-19T03:45:00",
+      "exit_debit": 12.365890171193838,
+      "exit_spot": 25904.5,
+      "exit_reason": "Expiry approaching",
+      "pnl": 5.122119419724511,
+      "pnl_percent": 29.289321881344716,
+      "spread_type": "BEAR_CALL_SPREAD",
+      "direction": "BEARISH"
+    },
+    {
+      "entry_time": "2025-11-26T04:15:00",
+      "entry_credit": 12.365890171193838,
+      "entry_spot": 26077.45,
+      "exit_time": "2025-11-26T04:30:00",
+      "exit_debit": 12.365890171193717,
+      "exit_spot": 26084.25,
+      "exit_reason": "Expiry approaching",
+      "pnl": 1.2079226507921703e-13,
+      "pnl_percent": 9.768181942987078e-13,
+      "spread_type": "BULL_PUT_SPREAD",
+      "direction": "BULLISH"
+    },
+    {
+      "entry_time": "2025-12-08T04:15:00",
+      "entry_credit": 21.41835005732423,
+      "entry_spot": 26085.8,
+      "exit_time": "2025-12-10T03:45:00",
+      "exit_debit": 12.365890171193778,
+      "exit_spot": 25887.4,
+      "exit_reason": "Expiry approaching",
+      "pnl": 9.052459886130451,
+      "pnl_percent": 42.26497308103743,
+      "spread_type": "BEAR_CALL_SPREAD",
+      "direction": "BEARISH"
+    },
+    {
+      "entry_time": "2025-12-16T03:45:00",
+      "entry_credit": 17.48800959091841,
+      "entry_spot": 25923.1,
+      "exit_time": "2025-12-17T03:45:00",
+      "exit_debit": 12.365890171193838,
+      "exit_spot": 25903.5,
+      "exit_reason": "Expiry approaching",
+      "pnl": 5.122119419724571,
+      "pnl_percent": 29.28932188134496,
+      "spread_type": "BEAR_CALL_SPREAD",
+      "direction": "BEARISH"
+    },
+    {
+      "entry_time": "2025-12-19T03:45:00",
+      "entry_credit": 30.290121134722565,
+      "entry_spot": 25950.3,
+      "exit_time": "2025-12-24T03:45:00",
+      "exit_debit": 12.365890171193778,
+      "exit_spot": 26217.1,
+      "exit_reason": "Profit target reached",
+      "pnl": 17.924230963528785,
+      "pnl_percent": 59.17517095361381,
+      "spread_type": "BULL_PUT_SPREAD",
+      "direction": "BULLISH"
+    },
+    {
+      "entry_time": "2026-01-12T07:00:00",
+      "entry_credit": 21.41835005732423,
+      "entry_spot": 25723.05,
+      "exit_time": "2026-01-14T03:45:00",
+      "exit_debit": 12.365890171193778,
+      "exit_spot": 25737.5,
+      "exit_reason": "Expiry approaching",
+      "pnl": 9.052459886130451,
+      "pnl_percent": 42.26497308103743,
+      "spread_type": "BULL_PUT_SPREAD",
+      "direction": "BULLISH"
+    },
+    {
+      "entry_time": "2026-01-21T07:15:00",
+      "entry_credit": 12.365890171193838,
+      "entry_spot": 25279.4,
+      "exit_time": "2026-01-21T07:30:00",
+      "exit_debit": 22.439551738223653,
+      "exit_spot": 25237.45,
+      "exit_reason": "Expiry approaching",
+      "pnl": -10.073661567029815,
+      "pnl_percent": -81.46329481800075,
+      "spread_type": "BULL_PUT_SPREAD",
+      "direction": "BULLISH"
+    },
+    {
+      "entry_time": "2026-02-24T03:45:00",
+      "entry_credit": 17.48800959091841,
+      "entry_spot": 25548.65,
+      "exit_time": "2026-02-25T03:45:00",
+      "exit_debit": 12.365890171193778,
+      "exit_spot": 25582.9,
+      "exit_reason": "Expiry approaching",
+      "pnl": 5.122119419724632,
+      "pnl_percent": 29.28932188134531,
+      "spread_type": "BEAR_CALL_SPREAD",
+      "direction": "BEARISH"
+    },
+    {
+      "entry_time": "2026-02-25T03:45:00",
+      "entry_credit": 12.365890171193778,
+      "entry_spot": 25582.9,
+      "exit_time": "2026-02-25T04:00:00",
+      "exit_debit": 12.365890171193778,
+      "exit_spot": 25561.75,
+      "exit_reason": "Expiry approaching",
+      "pnl": 0.0,
+      "pnl_percent": 0.0,
+      "spread_type": "BULL_PUT_SPREAD",
+      "direction": "BULLISH"
+    },
+    {
+      "entry_time": "2026-02-25T07:15:00",
+      "entry_credit": 12.365890171193778,
+      "entry_spot": 25472.2,
+      "exit_time": "2026-02-25T07:30:00",
+      "exit_debit": 12.365890171193838,
+      "exit_spot": 25462.6,
+      "exit_reason": "Expiry approaching",
+      "pnl": -6.039613253960852e-14,
+      "pnl_percent": -4.884090971493563e-13,
+      "spread_type": "BEAR_CALL_SPREAD",
+      "direction": "BEARISH"
+    },
+    {
+      "entry_time": "2026-02-27T03:45:00",
+      "entry_credit": 30.290121134722682,
+      "entry_spot": 25364.55,
+      "exit_time": "2026-03-04T03:45:00",
+      "exit_debit": 12.365890171193747,
+      "exit_spot": 24342.85,
+      "exit_reason": "Profit target reached",
+      "pnl": 17.924230963528935,
+      "pnl_percent": 59.17517095361408,
+      "spread_type": "BEAR_CALL_SPREAD",
+      "direction": "BEARISH"
+    },
+    {
+      "entry_time": "2026-03-04T03:45:00",
+      "entry_credit": 12.365890171193778,
+      "entry_spot": 24342.85,
+      "exit_time": "2026-03-04T04:00:00",
+      "exit_debit": 19.38935939123493,
+      "exit_spot": 24408.75,
+      "exit_reason": "Expiry approaching",
+      "pnl": -7.023469220041152,
+      "pnl_percent": -56.79711790100042,
+      "spread_type": "BEAR_CALL_SPREAD",
+      "direction": "BEARISH"
+    },
+    {
+      "entry_time": "2026-03-04T08:30:00",
+      "entry_credit": 12.365890171193778,
+      "entry_spot": 24554.95,
+      "exit_time": "2026-03-04T08:45:00",
+      "exit_debit": 12.365890171193778,
+      "exit_spot": 24522.5,
+      "exit_reason": "Expiry approaching",
+      "pnl": 0.0,
+      "pnl_percent": 0.0,
+      "spread_type": "BULL_PUT_SPREAD",
+      "direction": "BULLISH"
+    },
+    {
+      "entry_time": "2026-03-16T08:45:00",
+      "entry_credit": 21.41835005732429,
+      "entry_spot": 23347.85,
+      "exit_time": "2026-03-18T03:45:00",
+      "exit_debit": 12.365890171193808,
+      "exit_spot": 23715.3,
+      "exit_reason": "Expiry approaching",
+      "pnl": 9.052459886130482,
+      "pnl_percent": 42.26497308103745,
+      "spread_type": "BULL_PUT_SPREAD",
+      "direction": "BULLISH"
+    },
+    {
+      "entry_time": "2026-03-24T03:45:00",
+      "entry_credit": 17.48800959091847,
+      "entry_spot": 22839.9,
+      "exit_time": "2026-03-24T04:00:00",
+      "exit_debit": 56.141247002545114,
+      "exit_spot": 22744.8,
+      "exit_reason": "Stop loss hit",
+      "pnl": -38.65323741162665,
+      "pnl_percent": -221.0270826458106,
+      "spread_type": "BULL_PUT_SPREAD",
+      "direction": "BULLISH"
+    }
+  ]
+}

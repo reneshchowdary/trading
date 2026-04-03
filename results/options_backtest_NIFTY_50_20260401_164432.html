@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backtest Report - NIFTY 50</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .metric-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .metric-card h3 {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+        
+        .metric-card .value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .metric-card .value.positive {
+            color: #10b981;
+        }
+        
+        .metric-card .value.negative {
+            color: #ef4444;
+        }
+        
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .section h2 {
+            margin-bottom: 20px;
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+        
+        th {
+            background: #f8f9fa;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 2px solid #dee2e6;
+            position: sticky;
+            top: 0;
+        }
+        
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        tr.profit {
+            background: #f0fdf4;
+        }
+        
+        tr.loss {
+            background: #fef2f2;
+        }
+        
+        tr.neutral {
+            background: #f9fafb;
+        }
+        
+        tr:hover {
+            background: #e5e7eb;
+        }
+        
+        .pnl {
+            font-weight: bold;
+        }
+        
+        .profit .pnl {
+            color: #10b981;
+        }
+        
+        .loss .pnl {
+            color: #ef4444;
+        }
+        
+        .table-container {
+            max-height: 600px;
+            overflow-y: auto;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .info-item {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .info-item strong {
+            display: block;
+            color: #666;
+            font-size: 0.85em;
+            margin-bottom: 5px;
+        }
+        
+        .info-item span {
+            font-size: 1.1em;
+            color: #333;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .section {
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Options Backtest Report</h1>
+            <p>DEMACrossoverStrategy on NIFTY 50</p>
+            <p>2025-04-07 to 2026-03-30</p>
+        </header>
+        
+        <div class="section">
+            <h2>📈 Capital Performance</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>Initial Capital</h3>
+                    <div class="value">₹500,000</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Final Capital</h3>
+                    <div class="value">₹499,534</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Total Return</h3>
+                    <div class="value">-0.09%</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Max Drawdown</h3>
+                    <div class="value negative">0.09%</div>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="equityChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>📊 Trading Performance</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>Total Trades</h3>
+                    <div class="value">36</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Win Rate</h3>
+                    <div class="value">44.4%</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Total P&L</h3>
+                    <div class="value">₹-465.81</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Average P&L</h3>
+                    <div class="value">₹-12.94</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Max Profit</h3>
+                    <div class="value positive">₹34.98</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Max Loss</h3>
+                    <div class="value negative">₹-142.43</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>ℹ️ Backtest Configuration</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>Strategy</strong>
+                    <span>DEMACrossoverStrategy</span>
+                </div>
+                <div class="info-item">
+                    <strong>Security</strong>
+                    <span>NIFTY 50</span>
+                </div>
+                <div class="info-item">
+                    <strong>Timeframe</strong>
+                    <span>15 minutes</span>
+                </div>
+                <div class="info-item">
+                    <strong>Data Source</strong>
+                    <span>unknown</span>
+                </div>
+                <div class="info-item">
+                    <strong>Total Candles</strong>
+                    <span>6063</span>
+                </div>
+                <div class="info-item">
+                    <strong>Risk per Trade</strong>
+                    <span>2.0%</span>
+                </div>
+                <div class="info-item">
+                    <strong>Lot Size</strong>
+                    <span>50</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>📋 All Trades</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Entry</th>
+                            <th>Exit</th>
+                            <th>Direction</th>
+                            <th>Spread Type</th>
+                            <th>Short Strike</th>
+                            <th>Long Strike</th>
+                            <th>DTE</th>
+                            <th>Lots</th>
+                            <th>Entry Credit</th>
+                            <th>Exit Debit</th>
+                            <th>P&L</th>
+                            <th>P&L %</th>
+                            <th>Exit Reason</th>
+                            <th>Holding</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+            <tr class="loss">
+                <td>1</td>
+                <td>2025-04-09<br><small>03:45</small></td>
+                <td>2025-04-09<br><small>04:00</small></td>
+                <td>BEARISH</td>
+                <td>BEAR_CALL_SPREAD</td>
+                <td>22450</td>
+                <td>22550</td>
+                <td>1</td>
+                <td>2</td>
+                <td>₹12.37</td>
+                <td>₹26.69</td>
+                <td class="pnl">₹-28.66</td>
+                <td>-32.7%</td>
+                <td>Stop loss hit</td>
+                <td>0d 0h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>2</td>
+                <td>2025-04-11<br><small>03:45</small></td>
+                <td>2025-04-15<br><small>03:45</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>22700</td>
+                <td>22600</td>
+                <td>6</td>
+                <td>2</td>
+                <td>₹30.29</td>
+                <td>₹17.49</td>
+                <td class="pnl">₹25.60</td>
+                <td>84.5%</td>
+                <td>Profit target reached</td>
+                <td>4d 0h</td>
+            </tr>
+            
+
+            <tr class="loss">
+                <td>3</td>
+                <td>2025-04-23<br><small>03:45</small></td>
+                <td>2025-04-23<br><small>04:00</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>24250</td>
+                <td>24150</td>
+                <td>1</td>
+                <td>2</td>
+                <td>₹12.37</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹-0.00</td>
+                <td>-0.0%</td>
+                <td>Expiry approaching</td>
+                <td>0d 0h</td>
+            </tr>
+            
+
+            <tr class="neutral">
+                <td>4</td>
+                <td>2025-04-30<br><small>09:45</small></td>
+                <td>2025-04-30<br><small>10:00</small></td>
+                <td>BEARISH</td>
+                <td>BEAR_CALL_SPREAD</td>
+                <td>24300</td>
+                <td>24400</td>
+                <td>1</td>
+                <td>2</td>
+                <td>₹12.37</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹0.00</td>
+                <td>0.0%</td>
+                <td>Expiry approaching</td>
+                <td>0d 0h</td>
+            </tr>
+            
+
+            <tr class="loss">
+                <td>5</td>
+                <td>2025-05-02<br><small>03:45</small></td>
+                <td>2025-05-02<br><small>06:00</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>24450</td>
+                <td>24350</td>
+                <td>6</td>
+                <td>2</td>
+                <td>₹30.29</td>
+                <td>₹74.71</td>
+                <td class="pnl">₹-88.84</td>
+                <td>-127.4%</td>
+                <td>Stop loss hit</td>
+                <td>0d 2h</td>
+            </tr>
+            
+
+            <tr class="loss">
+                <td>6</td>
+                <td>2025-05-05<br><small>03:45</small></td>
+                <td>2025-05-06<br><small>09:45</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>24400</td>
+                <td>24300</td>
+                <td>3</td>
+                <td>2</td>
+                <td>₹21.42</td>
+                <td>₹62.37</td>
+                <td class="pnl">₹-81.91</td>
+                <td>-104.2%</td>
+                <td>Stop loss hit</td>
+                <td>1d 6h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>7</td>
+                <td>2025-05-12<br><small>03:45</small></td>
+                <td>2025-05-14<br><small>03:45</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>24550</td>
+                <td>24450</td>
+                <td>3</td>
+                <td>2</td>
+                <td>₹21.42</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹18.10</td>
+                <td>84.5%</td>
+                <td>Profit target reached</td>
+                <td>2d 0h</td>
+            </tr>
+            
+
+            <tr class="neutral">
+                <td>8</td>
+                <td>2025-05-14<br><small>04:00</small></td>
+                <td>2025-05-14<br><small>04:15</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>24700</td>
+                <td>24600</td>
+                <td>1</td>
+                <td>2</td>
+                <td>₹12.37</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹0.00</td>
+                <td>0.0%</td>
+                <td>Expiry approaching</td>
+                <td>0d 0h</td>
+            </tr>
+            
+
+            <tr class="neutral">
+                <td>9</td>
+                <td>2025-05-21<br><small>04:30</small></td>
+                <td>2025-05-21<br><small>04:45</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>24800</td>
+                <td>24700</td>
+                <td>1</td>
+                <td>2</td>
+                <td>₹12.37</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹0.00</td>
+                <td>0.0%</td>
+                <td>Expiry approaching</td>
+                <td>0d 0h</td>
+            </tr>
+            
+
+            <tr class="loss">
+                <td>10</td>
+                <td>2025-05-27<br><small>03:45</small></td>
+                <td>2025-05-27<br><small>05:30</small></td>
+                <td>BEARISH</td>
+                <td>BEAR_CALL_SPREAD</td>
+                <td>24850</td>
+                <td>24950</td>
+                <td>2</td>
+                <td>2</td>
+                <td>₹17.49</td>
+                <td>₹36.85</td>
+                <td class="pnl">₹-38.72</td>
+                <td>-46.9%</td>
+                <td>Stop loss hit</td>
+                <td>0d 1h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>11</td>
+                <td>2025-06-06<br><small>04:45</small></td>
+                <td>2025-06-09<br><small>03:45</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>24800</td>
+                <td>24700</td>
+                <td>6</td>
+                <td>2</td>
+                <td>₹30.29</td>
+                <td>₹21.42</td>
+                <td class="pnl">₹17.74</td>
+                <td>58.6%</td>
+                <td>Profit target reached</td>
+                <td>2d 23h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>12</td>
+                <td>2025-06-20<br><small>04:00</small></td>
+                <td>2025-06-23<br><small>03:45</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>24800</td>
+                <td>24700</td>
+                <td>6</td>
+                <td>2</td>
+                <td>₹30.29</td>
+                <td>₹21.42</td>
+                <td class="pnl">₹17.74</td>
+                <td>58.6%</td>
+                <td>Profit target reached</td>
+                <td>2d 23h</td>
+            </tr>
+            
+
+            <tr class="loss">
+                <td>13</td>
+                <td>2025-06-23<br><small>04:00</small></td>
+                <td>2025-06-23<br><small>05:45</small></td>
+                <td>BEARISH</td>
+                <td>BEAR_CALL_SPREAD</td>
+                <td>24900</td>
+                <td>25000</td>
+                <td>3</td>
+                <td>2</td>
+                <td>₹21.42</td>
+                <td>₹49.98</td>
+                <td class="pnl">₹-57.13</td>
+                <td>-72.7%</td>
+                <td>Stop loss hit</td>
+                <td>0d 1h</td>
+            </tr>
+            
+
+            <tr class="loss">
+                <td>14</td>
+                <td>2025-06-24<br><small>08:00</small></td>
+                <td>2025-06-25<br><small>03:45</small></td>
+                <td>BEARISH</td>
+                <td>BEAR_CALL_SPREAD</td>
+                <td>25100</td>
+                <td>25200</td>
+                <td>2</td>
+                <td>2</td>
+                <td>₹17.49</td>
+                <td>₹60.45</td>
+                <td class="pnl">₹-85.92</td>
+                <td>-104.1%</td>
+                <td>Stop loss hit</td>
+                <td>0d 19h</td>
+            </tr>
+            
+
+            <tr class="loss">
+                <td>15</td>
+                <td>2025-06-25<br><small>04:15</small></td>
+                <td>2025-06-25<br><small>04:30</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>25150</td>
+                <td>25050</td>
+                <td>1</td>
+                <td>2</td>
+                <td>₹12.37</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹-0.00</td>
+                <td>-0.0%</td>
+                <td>Expiry approaching</td>
+                <td>0d 0h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>16</td>
+                <td>2025-07-04<br><small>09:00</small></td>
+                <td>2025-07-07<br><small>03:45</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>25400</td>
+                <td>25300</td>
+                <td>6</td>
+                <td>2</td>
+                <td>₹30.29</td>
+                <td>₹21.42</td>
+                <td class="pnl">₹17.74</td>
+                <td>58.6%</td>
+                <td>Profit target reached</td>
+                <td>2d 18h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>17</td>
+                <td>2025-08-18<br><small>03:45</small></td>
+                <td>2025-08-20<br><small>03:45</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>24900</td>
+                <td>24800</td>
+                <td>3</td>
+                <td>2</td>
+                <td>₹21.42</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹18.10</td>
+                <td>84.5%</td>
+                <td>Profit target reached</td>
+                <td>2d 0h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>18</td>
+                <td>2025-08-26<br><small>03:45</small></td>
+                <td>2025-08-28<br><small>03:45</small></td>
+                <td>BEARISH</td>
+                <td>BEAR_CALL_SPREAD</td>
+                <td>24850</td>
+                <td>24950</td>
+                <td>2</td>
+                <td>2</td>
+                <td>₹17.49</td>
+                <td>₹0.00</td>
+                <td class="pnl">₹34.98</td>
+                <td>200.0%</td>
+                <td>Profit target reached</td>
+                <td>2d 0h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>19</td>
+                <td>2025-09-24<br><small>03:45</small></td>
+                <td>2025-09-24<br><small>04:00</small></td>
+                <td>BEARISH</td>
+                <td>BEAR_CALL_SPREAD</td>
+                <td>25100</td>
+                <td>25200</td>
+                <td>1</td>
+                <td>2</td>
+                <td>₹12.37</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹0.00</td>
+                <td>0.0%</td>
+                <td>Expiry approaching</td>
+                <td>0d 0h</td>
+            </tr>
+            
+
+            <tr class="loss">
+                <td>20</td>
+                <td>2025-10-13<br><small>03:45</small></td>
+                <td>2025-10-14<br><small>03:45</small></td>
+                <td>BEARISH</td>
+                <td>BEAR_CALL_SPREAD</td>
+                <td>25250</td>
+                <td>25350</td>
+                <td>3</td>
+                <td>2</td>
+                <td>₹21.42</td>
+                <td>₹47.04</td>
+                <td class="pnl">₹-51.24</td>
+                <td>-65.2%</td>
+                <td>Stop loss hit</td>
+                <td>1d 0h</td>
+            </tr>
+            
+
+            <tr class="loss">
+                <td>21</td>
+                <td>2025-11-18<br><small>04:15</small></td>
+                <td>2025-11-18<br><small>08:00</small></td>
+                <td>BEARISH</td>
+                <td>BEAR_CALL_SPREAD</td>
+                <td>25950</td>
+                <td>26050</td>
+                <td>2</td>
+                <td>2</td>
+                <td>₹17.49</td>
+                <td>₹37.37</td>
+                <td class="pnl">₹-39.77</td>
+                <td>-48.2%</td>
+                <td>Stop loss hit</td>
+                <td>0d 3h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>22</td>
+                <td>2025-11-26<br><small>04:15</small></td>
+                <td>2025-11-26<br><small>04:30</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>26050</td>
+                <td>25950</td>
+                <td>1</td>
+                <td>2</td>
+                <td>₹12.37</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹0.00</td>
+                <td>0.0%</td>
+                <td>Expiry approaching</td>
+                <td>0d 0h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>23</td>
+                <td>2025-12-08<br><small>04:15</small></td>
+                <td>2025-12-10<br><small>03:45</small></td>
+                <td>BEARISH</td>
+                <td>BEAR_CALL_SPREAD</td>
+                <td>26150</td>
+                <td>26250</td>
+                <td>3</td>
+                <td>2</td>
+                <td>₹21.42</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹18.10</td>
+                <td>84.5%</td>
+                <td>Profit target reached</td>
+                <td>1d 23h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>24</td>
+                <td>2025-12-16<br><small>03:45</small></td>
+                <td>2025-12-17<br><small>03:45</small></td>
+                <td>BEARISH</td>
+                <td>BEAR_CALL_SPREAD</td>
+                <td>25950</td>
+                <td>26050</td>
+                <td>2</td>
+                <td>2</td>
+                <td>₹17.49</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹10.24</td>
+                <td>58.6%</td>
+                <td>Profit target reached</td>
+                <td>1d 0h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>25</td>
+                <td>2025-12-19<br><small>03:45</small></td>
+                <td>2025-12-22<br><small>03:45</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>25900</td>
+                <td>25800</td>
+                <td>6</td>
+                <td>2</td>
+                <td>₹30.29</td>
+                <td>₹21.42</td>
+                <td class="pnl">₹17.74</td>
+                <td>58.6%</td>
+                <td>Profit target reached</td>
+                <td>3d 0h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>26</td>
+                <td>2026-01-12<br><small>07:00</small></td>
+                <td>2026-01-14<br><small>03:45</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>25650</td>
+                <td>25550</td>
+                <td>3</td>
+                <td>2</td>
+                <td>₹21.42</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹18.10</td>
+                <td>84.5%</td>
+                <td>Profit target reached</td>
+                <td>1d 20h</td>
+            </tr>
+            
+
+            <tr class="loss">
+                <td>27</td>
+                <td>2026-01-21<br><small>07:15</small></td>
+                <td>2026-01-21<br><small>07:30</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>25250</td>
+                <td>25150</td>
+                <td>1</td>
+                <td>2</td>
+                <td>₹12.37</td>
+                <td>₹22.44</td>
+                <td class="pnl">₹-20.15</td>
+                <td>-23.0%</td>
+                <td>Expiry approaching</td>
+                <td>0d 0h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>28</td>
+                <td>2026-02-24<br><small>03:45</small></td>
+                <td>2026-02-25<br><small>03:45</small></td>
+                <td>BEARISH</td>
+                <td>BEAR_CALL_SPREAD</td>
+                <td>25600</td>
+                <td>25700</td>
+                <td>2</td>
+                <td>2</td>
+                <td>₹17.49</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹10.24</td>
+                <td>58.6%</td>
+                <td>Profit target reached</td>
+                <td>1d 0h</td>
+            </tr>
+            
+
+            <tr class="neutral">
+                <td>29</td>
+                <td>2026-02-25<br><small>03:45</small></td>
+                <td>2026-02-25<br><small>04:00</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>25550</td>
+                <td>25450</td>
+                <td>1</td>
+                <td>2</td>
+                <td>₹12.37</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹0.00</td>
+                <td>0.0%</td>
+                <td>Expiry approaching</td>
+                <td>0d 0h</td>
+            </tr>
+            
+
+            <tr class="loss">
+                <td>30</td>
+                <td>2026-02-25<br><small>07:15</small></td>
+                <td>2026-02-25<br><small>07:30</small></td>
+                <td>BEARISH</td>
+                <td>BEAR_CALL_SPREAD</td>
+                <td>25500</td>
+                <td>25600</td>
+                <td>1</td>
+                <td>2</td>
+                <td>₹12.37</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹-0.00</td>
+                <td>-0.0%</td>
+                <td>Expiry approaching</td>
+                <td>0d 0h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>31</td>
+                <td>2026-02-27<br><small>03:45</small></td>
+                <td>2026-03-02<br><small>03:45</small></td>
+                <td>BEARISH</td>
+                <td>BEAR_CALL_SPREAD</td>
+                <td>25400</td>
+                <td>25500</td>
+                <td>6</td>
+                <td>2</td>
+                <td>₹30.29</td>
+                <td>₹21.42</td>
+                <td class="pnl">₹17.74</td>
+                <td>58.6%</td>
+                <td>Profit target reached</td>
+                <td>3d 0h</td>
+            </tr>
+            
+
+            <tr class="loss">
+                <td>32</td>
+                <td>2026-03-02<br><small>09:30</small></td>
+                <td>2026-03-04<br><small>03:45</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>24850</td>
+                <td>24750</td>
+                <td>3</td>
+                <td>2</td>
+                <td>₹21.42</td>
+                <td>₹92.63</td>
+                <td class="pnl">₹-142.43</td>
+                <td>-181.3%</td>
+                <td>Stop loss hit</td>
+                <td>1d 18h</td>
+            </tr>
+            
+
+            <tr class="loss">
+                <td>33</td>
+                <td>2026-03-04<br><small>03:45</small></td>
+                <td>2026-03-04<br><small>04:00</small></td>
+                <td>BEARISH</td>
+                <td>BEAR_CALL_SPREAD</td>
+                <td>24400</td>
+                <td>24500</td>
+                <td>1</td>
+                <td>2</td>
+                <td>₹12.37</td>
+                <td>₹19.39</td>
+                <td class="pnl">₹-14.05</td>
+                <td>-16.0%</td>
+                <td>Expiry approaching</td>
+                <td>0d 0h</td>
+            </tr>
+            
+
+            <tr class="neutral">
+                <td>34</td>
+                <td>2026-03-04<br><small>08:30</small></td>
+                <td>2026-03-04<br><small>08:45</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>24500</td>
+                <td>24400</td>
+                <td>1</td>
+                <td>2</td>
+                <td>₹12.37</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹0.00</td>
+                <td>0.0%</td>
+                <td>Expiry approaching</td>
+                <td>0d 0h</td>
+            </tr>
+            
+
+            <tr class="profit">
+                <td>35</td>
+                <td>2026-03-16<br><small>08:45</small></td>
+                <td>2026-03-18<br><small>03:45</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>23300</td>
+                <td>23200</td>
+                <td>3</td>
+                <td>2</td>
+                <td>₹21.42</td>
+                <td>₹12.37</td>
+                <td class="pnl">₹18.10</td>
+                <td>84.5%</td>
+                <td>Profit target reached</td>
+                <td>1d 19h</td>
+            </tr>
+            
+
+            <tr class="loss">
+                <td>36</td>
+                <td>2026-03-24<br><small>03:45</small></td>
+                <td>2026-03-24<br><small>04:00</small></td>
+                <td>BULLISH</td>
+                <td>BULL_PUT_SPREAD</td>
+                <td>22800</td>
+                <td>22700</td>
+                <td>2</td>
+                <td>2</td>
+                <td>₹17.49</td>
+                <td>₹56.14</td>
+                <td class="pnl">₹-77.31</td>
+                <td>-93.7%</td>
+                <td>Stop loss hit</td>
+                <td>0d 0h</td>
+            </tr>
+            
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Generated on 2026-04-01 16:44:32 | Backtest Report</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Equity Curve Chart
+        const ctx = document.getElementById('equityChart').getContext('2d');
+        const equityData = [{x: new Date('2025-04-09T04:00:00'), y: 499971.34424558224},
+{x: new Date('2025-04-15T03:45:00'), y: 499996.94846866984},
+{x: new Date('2025-04-23T04:00:00'), y: 499996.94846866984},
+{x: new Date('2025-04-30T10:00:00'), y: 499996.94846866984},
+{x: new Date('2025-05-02T06:00:00'), y: 499908.1089532087},
+{x: new Date('2025-05-06T09:45:00'), y: 499826.19889073266},
+{x: new Date('2025-05-14T03:45:00'), y: 499844.3038105049},
+{x: new Date('2025-05-14T04:15:00'), y: 499844.3038105049},
+{x: new Date('2025-05-21T04:45:00'), y: 499844.3038105049},
+{x: new Date('2025-05-27T05:30:00'), y: 499805.58054911246},
+{x: new Date('2025-06-09T03:45:00'), y: 499823.32409126725},
+{x: new Date('2025-06-23T03:45:00'), y: 499841.06763342203},
+{x: new Date('2025-06-23T05:45:00'), y: 499783.9395608274},
+{x: new Date('2025-06-25T03:45:00'), y: 499698.02247251704},
+{x: new Date('2025-06-25T04:30:00'), y: 499698.02247251704},
+{x: new Date('2025-07-07T03:45:00'), y: 499715.7660146718},
+{x: new Date('2025-08-20T03:45:00'), y: 499733.8709344441},
+{x: new Date('2025-08-28T03:45:00'), y: 499768.8469536259},
+{x: new Date('2025-09-24T04:00:00'), y: 499768.8469536259},
+{x: new Date('2025-10-14T03:45:00'), y: 499717.6073947482},
+{x: new Date('2025-11-18T08:00:00'), y: 499677.8337736435},
+{x: new Date('2025-11-26T04:30:00'), y: 499677.8337736435},
+{x: new Date('2025-12-10T03:45:00'), y: 499695.9386934157},
+{x: new Date('2025-12-17T03:45:00'), y: 499706.18293225515},
+{x: new Date('2025-12-22T03:45:00'), y: 499723.92647440993},
+{x: new Date('2026-01-14T03:45:00'), y: 499742.0313941822},
+{x: new Date('2026-01-21T07:30:00'), y: 499721.8840710481},
+{x: new Date('2026-02-25T03:45:00'), y: 499732.12830988754},
+{x: new Date('2026-02-25T04:00:00'), y: 499732.12830988754},
+{x: new Date('2026-02-25T07:30:00'), y: 499732.12830988754},
+{x: new Date('2026-03-02T03:45:00'), y: 499749.8718520423},
+{x: new Date('2026-03-04T03:45:00'), y: 499607.4403324994},
+{x: new Date('2026-03-04T04:00:00'), y: 499593.3933940593},
+{x: new Date('2026-03-04T08:45:00'), y: 499593.3933940593},
+{x: new Date('2026-03-18T03:45:00'), y: 499611.4983138316},
+{x: new Date('2026-03-24T04:00:00'), y: 499534.1918390083}];
+        
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                datasets: [{
+                    label: 'Capital',
+                    data: equityData,
+                    borderColor: '#667eea',
+                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        type: 'time',
+                        time: {
+                            unit: 'day'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Date'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Capital (₹)'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return '₹' + value.toLocaleString();
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return 'Capital: ₹' + context.parsed.y.toLocaleString();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
